@@ -46,31 +46,32 @@ file_dates <- as.Date(str_extract(basename(file_list), "\\d{8}"), format = "%Y%m
 # ----- finding total max, min and median -----
 # Min, median and max of heart rate in total summer 2025
 
-summer_2025 <- read.csv("data/clean/2025_heart_rate.csv")
+month_summer_2025 <- read.csv("data/clean/2025_heart_rate.csv")
 
-numbers <- summer_2025$"beats.per.minute"
+bpm_month <- month_summer_2025$"beats.per.minute"
 
-min_val <- min(numbers, na.rm = TRUE)
-middle_val <- median(numbers, na.rm = TRUE)
-max_val <- max(numbers, na.rm = TRUE)
+min_val <- min(bpm_month, na.rm = TRUE)
+middle_val <- median(bpm_month, na.rm = TRUE)
+max_val <- max(bpm_month, na.rm = TRUE)
 
 print(paste("Min:", min_val, "| Median:", middle_val, "| Max:", max_val))
 
 # Min, median and max of heart rate in total summer 2026
 
-summer_2026 <- read.csv("data/clean/2026_heart_rate.csv")
+month_summer_2026 <- read.csv("data/clean/2026_heart_rate.csv")
 
-numbers <- summer_2026$"beats.per.minute"
+bpm_month <- month_summer_2026$"beats.per.minute"
 
-min_val <- min(numbers, na.rm = TRUE)
-middle_val <- median(numbers, na.rm = TRUE)
-max_val <- max(numbers, na.rm = TRUE)
- 
+min_val <- min(bpm_month, na.rm = TRUE)
+middle_val <- median(bpm_month, na.rm = TRUE)
+max_val <- max(bpm_month, na.rm = TRUE)
 print(paste("Min:", min_val, "| Median:", middle_val, "| Max:", max_val))
 
 # ----- hourly stats of max min and median -----
+
+# months
 # summer 2025
-hourly_stats_2025 <- summer_2025 %>%
+hourly_stats_2025 <- month_summer_2025 %>%
   mutate(
     timestamp = ymd_hms(timestamp),
     hour = floor_date(timestamp, unit = "hour")
@@ -88,7 +89,7 @@ hourly_stats_2025 <- summer_2025 %>%
 print(hourly_stats_2025)
 
 # summer 2026
-hourly_stats_2026 <- summer_2026 %>%
+hourly_stats_2026 <- month_summer_2026 %>%
   mutate(
     timestamp = ymd_hms(timestamp),
     hour = floor_date(timestamp, unit = "hour")
@@ -107,7 +108,28 @@ hourly_stats_2026 <- summer_2026 %>%
 
 print(hourly_stats_2026)
 
-hourly_stats %>%
+#---- Graphs hour month ----
+
+# 2025 hourly stats month graph
+hourly_stats_2025 %>%
+  pivot_longer(c(min_bpm, median_bpm, max_bpm),
+               names_to = "stat", values_to = "bpm") %>%
+  ggplot(aes(x = hour, y = bpm, color = stat)) +
+  geom_line() +
+  scale_color_manual(
+    values = c(min_bpm = "blue", median_bpm = "green", max_bpm = "red"),
+    labels = c("Max", "Median", "Min"),
+    breaks = c("max_bpm", "median_bpm", "min_bpm")
+  ) +
+  labs(
+    title = "Min, Median and Max BPM by Hour in Summer 2025",
+    x = "Time",
+    y = "Beats per minute",
+    color = NULL
+  )
+
+# 2026 hourly stats month graph
+hourly_stats_2026 %>%
   pivot_longer(c(min_bpm, median_bpm, max_bpm),
                names_to = "stat", values_to = "bpm") %>%
   ggplot(aes(x = hour, y = bpm, color = stat)) +
@@ -123,30 +145,124 @@ hourly_stats %>%
     y = "Beats per minute",
     color = NULL
   )
- 
+
+
+#---- Weeks -----
+#summer 2025
+hourly_stats_2025 %>%
+  filter(wday(hour, week_start = 1) <=5,
+         lubridate::hour(hour) >= 6,
+         lubridate::hour(hour) <= 12) %>%
+  mutate(week = floor_date(hour, unit = "week", week_start = 1)) %>%   # weeks start on Monday
+  pivot_longer(c(min_bpm, median_bpm, max_bpm),
+               names_to = "stat", values_to = "bpm") %>%
+  ggplot(aes(x = hour, y = bpm, color = stat)) +
+  geom_line() +
+  facet_wrap(~ week, scales = "free_x", ncol = 1) +
+  scale_color_manual(
+    values = c(min_bpm = "blue", median_bpm = "green", max_bpm = "red"),
+    breaks = c("max_bpm", "median_bpm", "min_bpm"),
+    labels = c("Max", "Median", "Min")
+  ) +
+  scale_x_datetime(date_breaks = "1 day", date_labels = "%a %m-%d") +
+  labs(
+    title = "Min, Median and Max BPM by Hour in 2025, per Work Week",
+    x = "Time",
+    y = "Beats per minute",
+    color = NULL
+  )
+
+# summer 2026
+hourly_stats_2026 %>%
+  filter(wday(hour, week_start = 1) <=5,
+         lubridate::hour(hour) >= 6,
+         lubridate::hour(hour) <= 12) %>%
+  mutate(week = floor_date(hour, unit = "week", week_start = 1)) %>%   # weeks start on Monday
+  pivot_longer(c(min_bpm, median_bpm, max_bpm),
+               names_to = "stat", values_to = "bpm") %>%
+  ggplot(aes(x = hour, y = bpm, color = stat)) +
+  geom_line() +
+  facet_wrap(~ week, scales = "free_x", ncol = 1) +
+  scale_color_manual(
+    values = c(min_bpm = "blue", median_bpm = "green", max_bpm = "red"),
+    breaks = c("max_bpm", "median_bpm", "min_bpm"),
+    labels = c("Max", "Median", "Min")
+  ) +
+  scale_x_datetime(date_breaks = "1 day", date_labels = "%a %m-%d") +
+  labs(
+    title = "Min, Median and Max BPM by Hour in 2026, per Work Week",
+    x = "Time",
+    y = "Beats per minute",
+    color = NULL
+  ) 
+
 # Min, median and max of heart rate in total summer 2025
+weekly_stats_2025 <- month_summer_2025 %>%
+  mutate(timestamp = ymd_hms(timestamp)) %>%
+  filter(wday(timestamp, week_start = 1) <= 5,
+         lubridate::hour(timestamp) %in% 6:12) %>%
+  mutate(week = floor_date(timestamp, "week", week_start = 1)) %>%
+  group_by(week) %>%
+  summarise(
+    min_bpm    = min(beats.per.minute, na.rm = TRUE),
+    median_bpm = median(beats.per.minute, na.rm = TRUE),
+    max_bpm    = max(beats.per.minute, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  )
 
-summer_2025 <- read.csv("data/clean/2025_heart_rate.csv")
-
-numbers <- summer_2025$"beats.per.minute"
-
-min_val <- min(numbers, na.rm = TRUE)
-middle_val <- median(numbers, na.rm = TRUE)
-max_val <- max(numbers, na.rm = TRUE)
-
-print(paste("Min:", min_val, "| Median:", middle_val, "| Max:", max_val))
-
+print(weekly_stats_2025)
 
 # Min, median and max of heart rate in total summer 2026
+weekly_stats_2026 <- month_summer_2026 %>%
+  mutate(timestamp = ymd_hms(timestamp)) %>%
+  filter(wday(timestamp, week_start = 1) <= 5,
+         lubridate::hour(timestamp) %in% 6:12) %>%
+  mutate(week = floor_date(timestamp, "week", week_start = 1)) %>%
+  group_by(week) %>%
+  summarise(
+    min_bpm    = min(beats.per.minute, na.rm = TRUE),
+    median_bpm = median(beats.per.minute, na.rm = TRUE),
+    max_bpm    = max(beats.per.minute, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  )
 
-summer_2026 <- read.csv("data/clean/2026_heart_rate.csv")
+print(weekly_stats_2026)
 
-numbers <- summer_2026$"beats.per.minute"
+# Min, median and max of wednesdays in summer 2025
+# Wednesdays in 2025
+wednesday_stats_2025 <- month_summer_2025 %>%
+  mutate(timestamp = ymd_hms(timestamp)) %>%
+  filter(wday(timestamp, week_start = 1) == 3,
+         lubridate::hour(timestamp) %in% 6:12) %>%
+  mutate(week = floor_date(timestamp, "week", week_start = 1)) %>%
+  group_by(week) %>%
+  summarise(
+    min_bpm    = min(beats.per.minute, na.rm = TRUE),
+    median_bpm = median(beats.per.minute, na.rm = TRUE),
+    max_bpm    = max(beats.per.minute, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  )
 
-min_val <- min(numbers, na.rm = TRUE)
-middle_val <- median(numbers, na.rm = TRUE)
-max_val <- max(numbers, na.rm = TRUE)
+print(wednesday_stats_2025)
 
-print(paste("Min:", min_val, "| Median:", middle_val, "| Max:", max_val))
+#Wednesdays in 2026
+wednesday_stats_2026 <- month_summer_2026 %>%
+  mutate(timestamp = ymd_hms(timestamp)) %>%
+  filter(wday(timestamp, week_start = 1) == 3,
+         lubridate::hour(timestamp) %in% 6:12) %>%
+  mutate(week = floor_date(timestamp, "week", week_start = 1)) %>%
+  group_by(week) %>%
+  summarise(
+    min_bpm    = min(beats.per.minute, na.rm = TRUE),
+    median_bpm = median(beats.per.minute, na.rm = TRUE),
+    max_bpm    = max(beats.per.minute, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  )
+print(wednesday_stats_2026)
 
+#----- Combine with Weather Data ----
 
