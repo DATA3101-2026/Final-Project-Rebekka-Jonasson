@@ -101,10 +101,29 @@ hourly_stats_2026 <- summer_2026 %>%
     max_bpm = max(beats.per.minute, na.rm = TRUE),
     n = n(),
     .groups = "drop"
+    
+    
   )
 
 print(hourly_stats_2026)
 
+hourly_stats %>%
+  pivot_longer(c(min_bpm, median_bpm, max_bpm),
+               names_to = "stat", values_to = "bpm") %>%
+  ggplot(aes(x = hour, y = bpm, color = stat)) +
+  geom_line() +
+  scale_color_manual(
+    values = c(min_bpm = "blue", median_bpm = "green", max_bpm = "red"),
+    labels = c("Max", "Median", "Min"),
+    breaks = c("max_bpm", "median_bpm", "min_bpm")
+  ) +
+  labs(
+    title = "Min, Median and Max BPM by Hour in Summer 2026",
+    x = "Time",
+    y = "Beats per minute",
+    color = NULL
+  )
+ 
 # Min, median and max of heart rate in total summer 2025
 
 summer_2025 <- read.csv("data/clean/2025_heart_rate.csv")
