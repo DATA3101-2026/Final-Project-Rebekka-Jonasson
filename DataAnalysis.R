@@ -236,8 +236,9 @@ wednesday_stats_2025 <- month_summer_2025 %>%
   mutate(timestamp = ymd_hms(timestamp)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
          lubridate::hour(timestamp) %in% 6:12) %>%
-  mutate(week = floor_date(timestamp, "week", week_start = 1)) %>%
-  group_by(week) %>%
+  mutate(week = floor_date(timestamp, "week", week_start = 1),
+         hr = floor_date(timestamp, "hour")) %>%
+  group_by(week, hr) %>%
   summarise(
     min_bpm    = min(beats.per.minute, na.rm = TRUE),
     median_bpm = median(beats.per.minute, na.rm = TRUE),
@@ -245,16 +246,36 @@ wednesday_stats_2025 <- month_summer_2025 %>%
     n = n(),
     .groups = "drop"
   )
-
 print(wednesday_stats_2025)
+
+
+wednesday_stats_2025 %>%
+  pivot_longer(c(min_bpm, median_bpm, max_bpm),
+               names_to = "stat", values_to = "bpm") %>%
+  ggplot(aes(x = hr, y = bpm, color = stat)) +
+  geom_line() +
+  facet_wrap(~ week, scales = "free_x", ncol = 1) +
+  scale_color_manual(
+    values = c(min_bpm = "blue", median_bpm = "green", max_bpm = "red"),
+    breaks = c("max_bpm", "median_bpm", "min_bpm"),
+    labels = c("Max", "Median", "Min")
+  ) +
+  scale_x_datetime(date_breaks = "1 hour", date_labels = "%H:%M") +
+  labs(
+    title = "Min, Median and Max BPM by Hour in 2025, on Wednesdays",
+    x = "Time",
+    y = "Beats per minute",
+    color = NULL
+  )
 
 #Wednesdays in 2026
 wednesday_stats_2026 <- month_summer_2026 %>%
   mutate(timestamp = ymd_hms(timestamp)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
          lubridate::hour(timestamp) %in% 6:12) %>%
-  mutate(week = floor_date(timestamp, "week", week_start = 1)) %>%
-  group_by(week) %>%
+  mutate(week = floor_date(timestamp, "week", week_start = 1),
+         hr = floor_date(timestamp, "hour")) %>%
+  group_by(week, hr) %>%
   summarise(
     min_bpm    = min(beats.per.minute, na.rm = TRUE),
     median_bpm = median(beats.per.minute, na.rm = TRUE),
@@ -264,5 +285,22 @@ wednesday_stats_2026 <- month_summer_2026 %>%
   )
 print(wednesday_stats_2026)
 
-#----- Combine with Weather Data ----
 
+wednesday_stats_2026 %>%
+  pivot_longer(c(min_bpm, median_bpm, max_bpm),
+               names_to = "stat", values_to = "bpm") %>%
+  ggplot(aes(x = hr, y = bpm, color = stat)) +
+  geom_line() +
+  facet_wrap(~ week, scales = "free_x", ncol = 1) +
+  scale_color_manual(
+    values = c(min_bpm = "blue", median_bpm = "green", max_bpm = "red"),
+    breaks = c("max_bpm", "median_bpm", "min_bpm"),
+    labels = c("Max", "Median", "Min")
+  ) +
+  scale_x_datetime(date_breaks = "1 hour", date_labels = "%H:%M") +
+  labs(
+    title = "Min, Median and Max BPM by Hour in 2026, on Wednesdays",
+    x = "Time",
+    y = "Beats per minute",
+    color = NULL
+  )
