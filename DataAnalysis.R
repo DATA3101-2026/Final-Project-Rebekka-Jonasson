@@ -127,6 +127,7 @@ hourly_stats_2025 %>%
     y = "Beats per minute",
     color = NULL
   )
+ggsave("images/2025BPMMonths.png")
 
 # 2026 hourly stats month graph
 hourly_stats_2026 %>%
@@ -145,7 +146,7 @@ hourly_stats_2026 %>%
     y = "Beats per minute",
     color = NULL
   )
-
+ggsave("images/2026BPMMonths.png")
 
 #---- Weeks -----
 #summer 2025 in weeks
@@ -171,6 +172,7 @@ hourly_stats_2025 %>%
     y = "Beats per minute",
     color = NULL
   )
+ggsave("images/2025BPMWeeks.png")
 
 # summer 2026 in weeks
 hourly_stats_2026 %>%
@@ -195,6 +197,7 @@ hourly_stats_2026 %>%
     y = "Beats per minute",
     color = NULL
   ) 
+ggsave("images/2026BPMWeeks.png")
 
 # Min, median and max of heart rate in total summer 2025
 weekly_stats_2025 <- month_summer_2025 %>%
@@ -267,6 +270,7 @@ wednesday_bpm_2025 %>%
     y = "Beats per minute",
     color = NULL
   )
+ggsave("images/2025BPMWednesdays.png")
 
 #Wednesdays in 2026
 wednesday_bpm_2026 <- month_summer_2026 %>%
@@ -304,3 +308,4 @@ wednesday_bpm_2026 %>%
     y = "Beats per minute",
     color = NULL
   )
+ggsave("images/2026BPMWednesdays.png")

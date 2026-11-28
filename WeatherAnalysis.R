@@ -10,7 +10,7 @@ library(lubridate)
 # ----- finding total max, min and median -----
 # Min, median and max of weather in total July 2025
 
-month_temp_2025 <- read.csv("data/clean/July2025Weather.csv", skip = 3, check.names = FALSE) #skips rows that are not the temperature column
+month_temp_2025 <- read.csv("data/raw/July2025Weather.csv", skip = 3, check.names = FALSE) #skips rows that are not the temperature column
 
 temp_month <- month_temp_2025$"temperature_2m (°C)"
 
@@ -22,7 +22,7 @@ print(paste("Min:", min_temp, "| Median:", median_temp, "| Max:", max_temp))
 
 # Min, median and max of weather in June 2026
 
-month_temp_2026 <- read.csv("data/clean/June2026Weather.csv", skip = 3, check.names = FALSE)
+month_temp_2026 <- read.csv("data/raw/June2026Weather.csv", skip = 3, check.names = FALSE)
 
 temp_month <- month_temp_2026$"temperature_2m (°C)"
 
@@ -90,6 +90,7 @@ hourly_temp_2025 %>%
     y = "Temperature (°C)",
     color = NULL
   )
+ggsave("images/2025WeatherMonth.png")
 
 # 2026 hourly stats month graph
 hourly_temp_2026 %>%
@@ -108,6 +109,9 @@ hourly_temp_2026 %>%
     y = "Temperature (°C)",
     color = NULL
   )
+
+ggsave("images/2026WeatherMonth.png")
+
 
 #---- Weeks -----
 #summer 2025
@@ -149,6 +153,8 @@ weekday_morning_2025 %>%
     y = "Temperature (°C)",
     color = NULL
   )
+ggsave("images/2025WeatherWeeks.png")
+
 
 
 
@@ -190,7 +196,9 @@ weekday_morning_2026 %>%
     x = "Date",
     y = "Temperature (°C)",
     color = NULL
-  )
+  ) 
+ggsave("images/2026WeatherWeeks.png")
+
 
 # Min, median and max of temperature in total summer 2025 during work week
 weekly_stats_2025 <- month_temp_2025 %>%
@@ -279,7 +287,7 @@ wednesday_temp_2025 %>%
     y = "Temperature",
     color = NULL
   )
-
+ggsave("images/2025WeatherWednesdays.png")
 
 #Wednesdays in 2026
 wednesday_temp_2026 <- month_temp_2026 %>%
@@ -318,4 +326,4 @@ wednesday_temp_2026 %>%
     y = "Temperature",
     color = NULL
   )
-
+ggsave("images/2026WeatherWednesdays.png")
