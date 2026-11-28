@@ -148,7 +148,7 @@ hourly_stats_2026 %>%
 
 
 #---- Weeks -----
-#summer 2025
+#summer 2025 in weeks
 hourly_stats_2025 %>%
   filter(wday(hour, week_start = 1) <=5,
          lubridate::hour(hour) >= 6,
@@ -172,7 +172,7 @@ hourly_stats_2025 %>%
     color = NULL
   )
 
-# summer 2026
+# summer 2026 in weeks
 hourly_stats_2026 %>%
   filter(wday(hour, week_start = 1) <=5,
          lubridate::hour(hour) >= 6,
@@ -232,7 +232,7 @@ print(weekly_stats_2026)
 
 # Min, median and max of wednesdays in summer 2025
 # Wednesdays in 2025
-wednesday_stats_2025 <- month_summer_2025 %>%
+wednesday_bpm_2025 <- month_summer_2025 %>%
   mutate(timestamp = ymd_hms(timestamp)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
          lubridate::hour(timestamp) %in% 6:12) %>%
@@ -246,10 +246,10 @@ wednesday_stats_2025 <- month_summer_2025 %>%
     n = n(),
     .groups = "drop"
   )
-print(wednesday_stats_2025)
+print(wednesday_bpm_2025)
 
 
-wednesday_stats_2025 %>%
+wednesday_bpm_2025 %>%
   pivot_longer(c(min_bpm, median_bpm, max_bpm),
                names_to = "stat", values_to = "bpm") %>%
   ggplot(aes(x = hr, y = bpm, color = stat)) +
@@ -269,7 +269,7 @@ wednesday_stats_2025 %>%
   )
 
 #Wednesdays in 2026
-wednesday_stats_2026 <- month_summer_2026 %>%
+wednesday_bpm_2026 <- month_summer_2026 %>%
   mutate(timestamp = ymd_hms(timestamp)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
          lubridate::hour(timestamp) %in% 6:12) %>%
@@ -283,10 +283,10 @@ wednesday_stats_2026 <- month_summer_2026 %>%
     n = n(),
     .groups = "drop"
   )
-print(wednesday_stats_2026)
+print(wednesday_bpm_2026)
 
 
-wednesday_stats_2026 %>%
+wednesday_bpm_2026 %>%
   pivot_longer(c(min_bpm, median_bpm, max_bpm),
                names_to = "stat", values_to = "bpm") %>%
   ggplot(aes(x = hr, y = bpm, color = stat)) +

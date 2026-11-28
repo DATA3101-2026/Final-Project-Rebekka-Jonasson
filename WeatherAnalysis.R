@@ -218,7 +218,7 @@ print(weekly_stats_2025)
 
 
 # Min, median and max of temperature in total summer 2026 during work week
-weekly_stats_2026 <- month_temp_2026 %>%
+weekly_temp_2026 <- month_temp_2026 %>%
   rename(temperature = "temperature_2m (°C)") %>%
   mutate(
     timestamp = ymd_hm(time),
@@ -239,11 +239,11 @@ weekly_stats_2026 <- month_temp_2026 %>%
     .groups = "drop"
   )
 
-print(weekly_stats_2026)
+print(weekly_temp_2026)
 
 # Min, median and max of wednesdays in summer 2025
 #Wednesdays in 2025
-wednesday_stats_2025 <- month_temp_2025 %>%
+wednesday_temp_2025 <- month_temp_2025 %>%
   rename(temperature = "temperature_2m (°C)") %>%
   mutate(timestamp = ymd_hm(time)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
@@ -258,10 +258,10 @@ wednesday_stats_2025 <- month_temp_2025 %>%
     n = n(),
     .groups = "drop"
   )
-print(wednesday_stats_2025)
+print(wednesday_temp_2025)
 
 
-wednesday_stats_2025 %>%
+wednesday_temp_2025 %>%
   pivot_longer(c(min_temp, median_temp, max_temp),
                names_to = "stat", values_to = "temp") %>%
   ggplot(aes(x = hr, y = temp, color = stat)) +
@@ -282,7 +282,7 @@ wednesday_stats_2025 %>%
 
 
 #Wednesdays in 2026
-wednesday_stats_2026 <- month_temp_2026 %>%
+wednesday_temp_2026 <- month_temp_2026 %>%
   rename(temperature = "temperature_2m (°C)") %>%
   mutate(timestamp = ymd_hm(time)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
@@ -297,10 +297,10 @@ wednesday_stats_2026 <- month_temp_2026 %>%
     n = n(),
     .groups = "drop"
   )
-print(wednesday_stats_2026)
+print(wednesday_temp_2026)
 
 
-wednesday_stats_2026 %>%
+wednesday_temp_2026 %>%
   pivot_longer(c(min_temp, median_temp, max_temp),
                names_to = "stat", values_to = "temp") %>%
   ggplot(aes(x = hr, y = temp, color = stat)) +
