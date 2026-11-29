@@ -23,6 +23,7 @@ Select everything, and hit run. Conversely, select every grouping of code separa
 A matrix of the correlation between the min bpm, median bpm, max bpm and median weather will appear. 
 A graph showing the correlation between the min bpm, median bpm, max bpm and median weather will appear.
 
+Note: Running the CombinedDataSetAnalysis.R file will not work until you run the entirety of both DataAnalysis.R and WeatherAnalysis.R files.
 ### Data Sources
 
 The first data source is my personal health data from the Google Health App, and the other is weather information at Torre Mordillo from Open Meteo.
