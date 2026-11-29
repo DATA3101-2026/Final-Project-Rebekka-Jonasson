@@ -1,0 +1,26 @@
+---
+title: "Data_Dictionary"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+## Data Dictionary
+
+A description of the variables that appear in the dataset
+
+| Variable | Description | Type | Permitted Values | Missing Values | Source |
+|------------|------------|------------|------------|------------|------------|
+| start_date | Start date for the code to search for in the heart rate files | Date | 2026-06-01 UTC | N/A | Google Health Heart Rate Folder |
+| end_date | End date for the code to search for in the heart rate files | Date | 2026-07-26 UTC | N/A | Google Health Heart Rate Folder |
+| file_list | Character vector of all the heart rate files | Character vector with 26 files | Files with dates including and between the specified start and end date | N/A | Google Health Heart Rate Folder |
+| file_dates | List of all the dates from the file names | Date vector with all with 26 dates | Dates between the specified start and end date | N/A | Google Health Heart Rate Folder |
+| bpm_month | Column of beats per minute column | Int vector | Values in the beats.per.minute column | N/A | Google Health Heart Rate Folder |
+| min_val | Minimum Value in beats per minute column | Integer | Integers | NA values | Google Health Heart Rate Folder |
+| median_val | Median Value in beats per minute column | Integer | Integers | NA values | Google Health Heart Rate Folder |
+| max_val | Maximum Value in beats per minute column | Integer | Integers | NA values | Google Health Heart Rate Folder |
+| temp_month | Column of beats per minute column | Numeric vector | Integers | NA values | Open Meteo Torre Mordillo Weather Data |
+| min_temp | Minimum Value in the temperature_2m (°C) column | Integer | Integers | NA values | Open Meteo Torre Mordillo Weather Data |
+| median_temp | Median Value in the temperature_2m (°C) column | Integer | Integers | NA values | Open Meteo Torre Mordillo Weather Data |
+| max_temp | Maximum Value in the temperature_2m (°C) column | Integer | Integers | NA values | Open Meteo Torre Mordillo Weather Data |
+

@@ -65,45 +65,23 @@ knitr::kable(sources)
 **Known problems.** The data is only collected when I wear my watch, meaning that there are many instances of missing data. Additionally, the sensors sometimes get confused, such as counting me tapping my hand as steps.
 
 ```{r source-1-load}
-# All my data folders and files in the raw data folder. This does not show any files within the health data folders as to not overwhelm the viewer and to keep things visually clear
-
-# .
-# ├── data
-# │   ├── clean
-# │   └── raw
-# │       ├── Active Minutes
-# │       ├── Active Zone Minutes
-# │       ├── Activity Level
-# │       ├── Altitude
-# │       ├── Body Temperature
-# │       ├── Calories
-# │       ├── Calories In Heart Rate Zone
-# │       ├── Cardio Acute Chronic Workload Ratio
-# │       ├── Cardio Load
-# │       ├── Cardio Load Observed Interval
-# │       ├── Daily Heart Rate Variability
-# │       ├── Daily Heart Rate Zones
-# │       ├── Daily Oxygen Saturation
-# │       ├── Daily Readiness
-# │       ├── Daily Respiratory Rate
-# │       ├── Daily Resting Heart Rate
-# │       ├── Daily Sleep Temperature Derivations
-# │       ├── Demographic Vo2max
-# │       ├── Distance
-# │       ├── Floors
-# │       ├── Heart Rate
-# │       ├── Heart Rate Variability
-# │       ├── Live Pace
-# │       ├── Micro Stillness
-# │       ├── Oxygen Saturation
-# │       ├── Respiratory Rate Sleep Summary
-# │       ├── Sedentary Period
-# │       ├── Steps
-# │       ├── Swim Lengths Data
-# │       ├── Time In Heart Rate Zone
-# │       ├── July2026Weather.csv
-# │       ├── June2025Weather.csv
-# │       └── raw-data
+# All my folders and files. This does not show any files within the Heart Rate Data folder as to not overwhelm the viewer and to keep things visually clear
+#.
+#├── CombinedDataSetAnalysis.R
+#├── data
+#│   ├── clean
+#│   └── raw
+#│       ├── Heart Rate
+#│       ├── July2025Weather.csv
+#│       └── June2026Weather.csv
+#├── Data_Dictionary.Rmd
+#├── DataAnalysis.R
+#├── DataAuditTemplate.md
+#├── DataAuditTemplate.Rmd
+#├── images
+#├── LISCENSE
+#├── README.md
+#└── WeatherAnalysis.R
 
 # raw_1 <- read_csv("data/raw/Heart Rate/heart_rate_2025-07-20.csv") # example for a csv file
 # glimpse(raw_1)
@@ -251,11 +229,11 @@ I would not publish any data that is not from the specific period's in time that
 
 # 7: Use of AI
 
-I have not used any AI models in this project.
+I used AI to find bugs in the WeatherAnalysis.R file.
 
 **AI log:** /log/`AI-LOG.md` — maintained from 3 November 2026 and committed alongside each stage of work.
 
-No AI has been used in this project. Data was extracted either from the Google Health app, or the Open Meteo website without the use of AI. Code in the Analysis.R file was written with the help of code from class, Stack Overflow or websites such as w3schools.com and geeksforgeeks.com
+AI was used to debug code in the WeatherAnalysis.R file. Code in the files were written with the help of code from class, Stack Overflow or websites such as w3schools.com and geeksforgeeks.com
 
 ------------------------------------------------------------------------
 

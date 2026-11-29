@@ -1,20 +1,17 @@
-# Data Audit & Overview Template
-Your name here
-2026-10-28
+# Data Audit & Overview Template Of My Archaeology Health Data
+Rebekka Jonasson
+2026-11-28
 
 - [1: Project Overview](#1-project-overview)
 - [2: Data Sources](#2-data-sources)
   - [2.1 Summary of sources](#21-summary-of-sources)
-  - [2.2.1: \[name 1\]](#221-name-1)
-  - [2.2.2 \[name 2\]](#222-name-2)
+  - [2.2.1: Google Health Data](#221-google-health-data)
+  - [2.2.2 Open Meteo](#222-open-meteo)
   - [2.3: Investigated and rejected
     sources](#23-investigated-and-rejected-sources)
-  - [2.4: What I could not find](#24-what-i-could-not-find)
 - [3: Licensing and permissions](#3-licensing-and-permissions)
   - [3.1: Licence by source](#31-licence-by-source)
-  - [3.2: Unresolved licensing \[If you were able to find all licencing,
-    delete
-    this\]](#32-unresolved-licensing-if-you-were-able-to-find-all-licencing-delete-this)
+  - [3.2: Unresolved licensing](#32-unresolved-licensing)
   - [3.3: Downstream permissions](#33-downstream-permissions)
 - [4: Consent and identifiability](#4-consent-and-identifiability)
 - [5: Exclusions and harms](#5-exclusions-and-harms)
@@ -26,101 +23,116 @@ Your name here
 - [7: Use of AI](#7-use-of-ai)
 - [8: Session information](#8-session-information)
 
-<!--  another version of markdown elements, this works for html-style documents
-&#10;[FP Part 2: HOW TO USE THIS TEMPLATE FOR YOUR SUBMISSION
-&#10;Replace every bracketed prompt with your own writing (remove the brackets themselves, they're part of the placeholder here), and delete the prompt. 
-&#10;Delete any sections that are not relevant for project, but note in commit message notes (not commit titles!) why you chose to delete them. That way I know that you've been thinking through what will be relevant as you begin the coding portion of this project.
-&#10;Render, commit and push the markdown AND the .Rmd to your final project folder. 
-&#10;This document will live in your final project folder in your repository alongside the AI-LOG.md, your code, and your raw data. Remember to commit it as you work on it, so that it doesn't get mixed up in your class or assignment commit messages.]
--->
-
 # 1: Project Overview
 
-\[Two or three sentences. What community, what question, what you are
-building. Assume your reader has not seen your proposal.\]
+Analysis of my health data while doing archaeology in Southern Italy
+during July 2025 and June 2026. This will be looking at factors such as
+my heart rate data, step count, and the temperature of the local area.
+This project will also compare my health data to weather data, such as
+seeing if there is a correlation between heart rate and weather data.
 
 ------------------------------------------------------------------------
 
 # 2: Data Sources
 
-<!-- For the section numbers above, remember to update if needed for multiple sources or removing unneeded subsections -->
-
-\[This section everything you went looking for in your data audit. If
-you found sources that you chose not to use for the project itself, put
-them in! That helps me understand all the options you were considering
-as you worked through it\]
+The first data source is my personal health data from the Google Health
+App, and the other is weather information at Torre Mordillo from Open
+Meteo.
 
 ## 2.1 Summary of sources
 
-\[Fill in one row per source you investigated. Include the ones you
-rejected in the `Using?` column. This table is the quick reference your
-reader checks before reading anything else. A clear table will give a
-reader a good idea of what the focus is beyond the overview\]
+My physical activity data, including heart rate, calories, and
+respiratory rate was downloaded from my Google Health account. The data
+was collected by my Sense 2 Fitbit watch.
 
-| Source          | Producer         | Format  | Coverage         | Using        |
-|:----------------|:-----------------|:--------|:-----------------|:-------------|
-| \[source name\] | \[organization\] | \[CSV\] | \[place, years\] | Yes          |
-| \[source name\] | \[organization\] | \[PDF\] | \[place, years\] | Yes          |
-| \[source name\] | \[organization\] | \[API\] | \[place, years\] | No, see 2.4 |
+| Source | Producer | Format | Coverage | Using |
+|:---|:---|:---|:---|:---|
+| Google Health | Google Health | CSV | FitBit watch, 2018-2026 | Yes |
+| Open Meteo | Open-Meteo GmbH | CSV | Torre Mordillo, 2025-2026 | Yes |
+| Meteo Blue | Meteo BLue | CSV | Spezzano Albanese, 2025-2026 | No, see 2.3 |
 
-## 2.2.1: \[name 1\]
+## 2.2.1: Google Health Data
 
-**Producer and authority.** \[Who made this dataset, under what grant,
-mandate, legal authority, initiative, etc. Ex: If a municipality
-publishes it, which department, and are they required to? If a
-researcher published it, what grant was it under? If it’s an open source
-publication from an organization, do they describe why it is
-published?\]
+**Producer and authority.** The data was collected by Fitbit, and later
+Google Health. It is not public data by default (thought users can
+publish their own health data collected if they so choose. This data is
+my own dataset that I have full legal authority over, and I am using it
+for a class project.
 
-**Original Dataset Purpose.** \[Why was this collected? The original
-author likely didn’t have the exact same research question as you.\]
+**Original Dataset Purpose.** The data was collected by my Fitbit watch
+into the Fitbit app (which later merged with Google Health) so that I,
+the user, can see my health data and compare it to past data.
 
-**Collection method.** \[How did the values collected get into the file?
-Sensor, survey, administrative by-product, manual entry, something
-nobody can tell you? Remember that no answer found is still and
-answer!\]
+**Collection method.** The data was collected by my Fitbit watch via
+sensor. The data was collected by my Sense 2 Fitbit watch using built in
+sensors that monitor heart rate, skin temperature and more.
 
-**Coverage and resolution.** \[Spatial extent, temporal range, reporting
-frequency, unit of observation.\]
+**Coverage and resolution.** The time period I will be filtering for in
+my personal health data is July 2026 and June 2025, which is the time
+period I was in Southern Italy, however in the raw files contain data
+from 2018 until late October 2026. The data include multiple types of
+units, such as bpm, steps, milliseconds, days, and calories.
 
-**Licence.** \[Find the licence declaration and put the shorthand here.
-If you cannot find it, say here and complete section 3.2.\]
+**Licence.** As it is my own data, I do not need to worry about a
+license to use it for my own personal project. I give people a Creative
+Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+license for my data (CC BY NC-ND 4.0) as I do not want people profiting
+off my data.
 
-**Access.** \[How you got it, and whether a future user could get it the
-same way. Include the date you retrieved it if it is from a website, as
-sometimes web portals or search algorithms can change and make your
-first search method difficult to replicate.\]
+**Access.** Anyone with the same or similar type of watch can access
+their data by downloading it from their account. Specifics on how to do
+that likely varies depending on which company holds the data.
 
-**Known problems.** \[What is wrong with it on a first look-through? Are
-there any missing years, survey answers, changed definitions,
-inconsistent identifiers, or NA values in the dataset?\]
+**Known problems.** The data is only collected when I wear my watch,
+meaning that there are many instances of missing data. Additionally, the
+sensors sometimes get confused, such as counting me tapping my hand as
+steps.
 
-\[One or two sentences on what the output above shows. Feel free to note
-anything new or hard for you to initially understand in the structure,
-types, source, or size.\]
+Shows a heart rate file from a specific day. Has a timestamp column that
+goes to milliseconds, a beats per minute column, and a data source
+column (which is the model of watch I was wearing that collected the
+data). Some timestamps are missing, as I do not wear my watch 24/7.
 
-## 2.2.2 \[name 2\]
+## 2.2.2 Open Meteo
 
-\[Repeat the full structure above for every source you are using. Copy
-the headings and the loaded source’s descriptive sentences below.\]
+**Producer and authority.** Made by Patrick by Open Meteo GmbH. It
+aggregate existing open weather datasets and combines them to give more
+accurate data. It was published to give peopl access to open source
+weather data.
+
+**Original Dataset Purpose.** Open source weather and climate data for
+researchers to use.
+
+**Collection method.** Collected from 30 different national and
+international weather models.
+
+**Coverage and resolution.** Open Meteo has worldwide coverage and high
+resolution weather models, however I specifically am only looking at the
+weather at Torre Mordillo in specific months in the summers of 2025 and
+2026.
+
+**Licence.** Open source, API data offered under Attribution
+International (CC BY 4.0).
+
+**Access.** I got it by downloading from the Open-Meteo Historical
+Weather API webpage
+(https://open-meteo.com/en/docs/historical-weather-api), and picking the
+time period, and the specific longitude and latitude.
+
+**Known problems.** I chose the variables I wanted for the file when
+downloading from the website, I may want different variables later on,
+meaning I would have to re-download the file(s).
+
+Will show latitude, longitude, elevation, utc_offset_seconds, timezone,
+timezone_abbreviation as single data values, and then time,
+temperature_2m, cloud_cover, relative_humidity and soil_temperature as
+columns.
 
 ## 2.3: Investigated and rejected sources
 
-\[One or two sentences per rejected source: what it was, why you went
-looking. Some examples: licensing permissions, resolution mismatch,
-paywall, abandoned since 2017, aggregated beyond its usefulness, changed
-project idea, etc.
-
-A rejected source documented properly saves the next person the time you
-spent finding out the best source for your project. Negative results are
-not bad news!\]
-
-## 2.4: What I could not find
-
-\[If you changed your project idea due to lack of data, explain what you
-expected to find more easily but does not, or exists and is not
-obtainable. Name who holds it, if you know the source. Absence is a
-finding about how an organization or community’s data is managed.\]
+I first tried to download weather data from Meteo Blue as it had data
+for Torre Mordillo, however on the download data page would not allow me
+to specify a location to download data for without making an account.
 
 ------------------------------------------------------------------------
 
@@ -128,52 +140,62 @@ finding about how an organization or community’s data is managed.\]
 
 ## 3.1: Licence by source
 
-| Source | Licence | Attribution_required | Attribution_given |
-|:---|:---|:---|:---|
-| \[source name 1\] | \[e.g. OGL Canada 2.0\] | Yes | Yes, see below |
-| \[source name 2\] | \[licence\] | \[Yes/No\] | \[Yes/No\] |
+| Source        | Licence         | Attribution_required | Attribution_given |
+|:--------------|:----------------|:---------------------|:------------------|
+| Google Health | CC BY NC-ND 4.0 | Yes                  | Yes               |
+| Open Meteo    | CC BY 4.0       | Yes                  | Yes               |
 
-**Attribution statements.** \[Reproduce the exact attribution each
-licence requires, aka the wording the licence specifies.\]
+**Attribution statements.**
 
-## 3.2: Unresolved licensing \[If you were able to find all licencing, delete this\]
+**My Health Data:** You must give appropriate credit provide a link to
+the license, and indicate if changes were made. You may do so in any
+reasonable manner, but not in any way that suggests the licensor
+endorses you or your use.
 
-\[For any source where you could not determine the licence include: what
-you tried, who you contacted or what you found, and what you concluded
-about permissible use based on the project. “Unknown, this is my search
-or web investigation trail” is worth full marks.\]
+**Open Meteo**: CC BY 4.0. You must give appropriate credit, provide a
+link to the license, and indicate if changes were made. You may do so in
+any reasonable manner, but not in any way that suggests the licensor
+endorses you or your
+use. \[[1](https://creativecommons.org/licenses/by/4.0/deed.en)\]
+
+## 3.2: Unresolved licensing
+
+None.
 
 ## 3.3: Downstream permissions
 
-\[What can someone else do with your data project *output*? If you
-combine sources under incompatible licences, your merged product may be
-more restricted than either input was. Work out what licence you can
-actually offer, and state it. If all open data, state it.\]
+The weather data is open source, with a Attribution International (CC BY
+4.0) license. I give my own data non-commercial use only, as I don’t
+mind people seeing the data, but I do not want people profiting off of
+it or using it without my permission. Since I downloaded the weather
+data for free, that means I can use it for non-commercial use. This
+means that any combined data from my personal data and weather data also
+is for non-commercial use.
 
 ------------------------------------------------------------------------
 
 # 4: Consent and identifiability
 
-\[If your data does not describe people, say so explicitly and explain
-why you are confident of that then move on.\]
+The weather data does not describe people. My personal health data only
+describes myself
 
-**Consent.** \[If you collected it: what paticipants agreed to, and how
-their data and consent was recorded. If someone else collected it: what
-were people told at the time, and does your use fall inside that? If it
-is your own data, what are you comfortable with people using it for in
-the future if someone else downloaded it?\]
+**Consent.** The health data is my own, and as I am the one analysing
+it, I consented to put any information included in this project. It was
+collected via sensors on my Fitbit Sense 2 watch. I consented to this
+data collection when I started wearing Fitbit watches. This data was
+then extracted from the Google Health App by specifically requesting it.
 
-**Identifiability.** \[How many people are in the smallest reported
-cell? How small is the population of the place or community you are
-describing? If it does reference people’s data in a public manner
-(sports stats like goals or time), that is public data. If it is a
-conversation from a person who did not consent for their interview to be
-shared, it’s not.\]
+**Identifiability.** The health data collected is from one person
+(myself). The project is only looking at one person, and not a
+population.
 
-**What I will be doing with it.** \[Suppression of identifiable
-information in your published dataset, aggregation to a coarser unit
-(bigger groups etc), withholding identifying variables, or a decision
-not to publish part of the dataset.\]
+**How sensitive data will be used.** Sensitive data was taken out of my
+health data before I uploaded it to this project, such as any
+identifying information like email address and other profile
+information. The data folder I received from Google Health contained
+many subfolders, but I elected to only use the physical activity
+subfolder as that was what was relevant to the research, and also did
+not contain any sensitive information about me.
 
 ------------------------------------------------------------------------
 
@@ -181,80 +203,80 @@ not to publish part of the dataset.\]
 
 ## 5.1: Excluded data from the audit
 
-\[Every published dataset will demonstrate what an author aimed to
-prioritize, and lack of data or missing data can show the same. If you
-removed a column of the unprocessed dataset, describe what it was, and
-why you decided to remove it. That could be things like sensitive
-variables, time periods, places, categories. How could this exclusion
-affect your data points in your analysis? \]
+I will be removing any data outside of specific time periods (likely any
+time that is no July 2025 and June 2026 data) as I am focusing my
+project on those specific time periods. Other data excluded is any
+personally identifying information about me such as email both for
+privacy reasons and because it is not relevant to the project. Excluding
+data outside of particular time periods means I cannot use them to
+compare data to other time periods.
 
 ## 5.2: Who could be harmed
 
-\[Name a plausible misuse and who would be on the receiving end. Think
-about parties with an interest in the subject you chose, who are not
-your intended audience.\]
+Someone could misuse this data to make an analysis of my health and me
+as a person without my permission.
 
 ## 5.3: Unreleased working data
 
-\[If there is anything in your working data you would not publish, say
-what it was and why. If there is nothing, describe why it is okay to
-publish the working / raw dataset.\]
+I would not publish any data that is not from the specific period’s in
+time that I am analysing (i.e. when I was doing archaeology, and any
+other periods of time I may use to compare against) as it is not
+relevant to the project.
 
 ------------------------------------------------------------------------
 
 # 6: Data Stewardship
 
-**Where it lives.** \[Repository, platform, or institution. It’s okay to
-be realisitic about the project after this course ends, as a GitHub
-account you stop paying attention to in January is a real answer.\]
+**Where it lives.** My personal health data and the weather data will be
+on the Github repository. This repository will likely not be touched
+after December.
 
-**Who maintains it.** \[If nobody, say nobody.\]
+**Who maintains it.** \[If nobody, say nobody\] My personal health data
+will not be updated after this class project ends. The weather data will
+also not be updated, as I will only be analysing specific time periods.
+Open Meteo may update the weather data for the specific time and place I
+am analysing, however that it highly unlikely and would be updated on
+their website, not in this repository.
 
-**Formats and dependencies.** \[Will your files open in ten years?
-Consider what could break if someone tried it in 2036. The package
-versions, data format, API, links to sources etc.\]
+**Formats and dependencies.** Both my personal health data and the
+weather data are in csv files and will be possible to open at any point.
+None of the files have any dependencies.
 
 **Lifespan.** \[How long is this meaningfully usable before it needs
-updating or should be retired?\]
+updating or should be retired?\] The data I’m looking it is contained to
+specific periods of time, and therefore will not be updated. My raw
+health information contains data up until October 2026, and any data
+analysis for a time period after that cannot be done.
 
 ------------------------------------------------------------------------
 
 # 7: Use of AI
 
-\[State plainly whether you have used AI tools on this project.
+I used AI to find bugs in the WeatherAnalysis.R file.
 
-Your `AI-LOG.md` will live in this repository and is committed alongside
-the work it describes. Do not reproduce it here, but use a link such as
-`/log/AI-LOG.md` to point to it within your final project directory:\]
+**AI log:** /log/`AI-LOG.md` — maintained from 3 November 2026 and
+committed alongside each stage of work.
 
-**AI log:** `AI-LOG.md` \[— maintained from \[starting date\] and
-committed alongside each stage of work.\]
-
-\[One short paragraph summarizing your pattern of AI use (if any) so
-far: which stages, what for, etc. State the model you are using, such as
-ChatGPT or Claude. If you are continuing to chat to a Gemeni search
-agent after looking something up, that counts too! If you have not used
-AI tools at all, say so here and make sure `AI-LOG.md` says the same.\]
-
-\[**Reminder: the text in this document must be written in your own
-words.**\]
+AI was used to debug code in the WeatherAnalysis.R file. Code in the
+files were written with the help of code from class, Stack Overflow or
+websites such as w3schools.com and geeksforgeeks.com
 
 ------------------------------------------------------------------------
 
 # 8: Session information
 
     R version 4.6.1 (2026-06-24)
-    Platform: x86_64-apple-darwin20
-    Running under: macOS Tahoe 26.6.2
+    Platform: aarch64-apple-darwin23
+    Running under: macOS Tahoe 26.7.1
 
     Matrix products: default
-    BLAS:   /Library/Frameworks/R.framework/Versions/4.6-x86_64/Resources/lib/libRblas.0.dylib 
-    LAPACK: /Library/Frameworks/R.framework/Versions/4.6-x86_64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+    BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+    LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
     locale:
     [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
 
-    time zone: America/Halifax
+    time zone: America/Moncton
     tzcode source: internal
 
     attached base packages:
@@ -268,21 +290,10 @@ words.**\]
     loaded via a namespace (and not attached):
      [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.6.1     tidyselect_1.2.1  
      [5] scales_1.4.0       yaml_2.3.12        fastmap_1.2.0      R6_2.6.1          
-     [9] generics_0.1.4     knitr_1.52         pillar_1.11.1      RColorBrewer_1.1-3
+     [9] generics_0.1.4     knitr_1.51         pillar_1.11.1      RColorBrewer_1.1-3
     [13] tzdb_0.5.0         rlang_1.3.0        stringi_1.8.9      xfun_0.60         
     [17] S7_0.2.2           otel_0.2.0         timechange_0.4.0   cli_3.6.6         
     [21] withr_3.0.3        magrittr_2.0.5     digest_0.6.39      grid_4.6.1        
     [25] rstudioapi_0.19.0  hms_1.1.4          lifecycle_1.0.5    vctrs_0.7.3       
     [29] evaluate_1.0.5     glue_1.8.1         farver_2.1.2       rmarkdown_2.32    
     [33] tools_4.6.1        pkgconfig_2.0.3    htmltools_0.5.9   
-
-<!--
-BEFORE YOU SUBMIT
-&#10;- Does your file render from a clean session (wiping the environment and history with no errors?
-- Are all paths relative? No setwd(), no C:/Users/yourname/
-- Is every package you used declared in the setup chunk?
-- Is AI-LOG.md committed and current?
-- Could a stranger read this and know what you are hoping to do in your project, what your data is, where it came
-  from, and what others are allowed to do with it?
-- Have you deleted every bracketed prompt including this comment block?
--->
