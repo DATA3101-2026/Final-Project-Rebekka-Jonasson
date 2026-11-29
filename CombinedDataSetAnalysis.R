@@ -33,6 +33,10 @@ ggplot(combined_wed_2026, aes(x = median_temp, y = median_bpm)) +
   labs(x = "Temperature (°C)", y = "Median BPM", color = "Wednesday")
 ggsave("images/2026Correlation.png")
 
+
+
+
+# Graphs of both bpm and heart rate, for each wednesday of the week
 combined_wed_2025 %>%
   pivot_longer(
     c(min_bpm, median_bpm, max_bpm, min_temp, median_temp, max_temp),
@@ -54,7 +58,7 @@ combined_wed_2025 %>%
   ) +
   scale_x_datetime(date_breaks = "1 hour", date_labels = "%H") +
   labs(
-    title = "BPM and Temperature on Wednesdays, 06:00-12:00, 2026",
+    title = "BPM and Temperature on Wednesdays 06:00-12:00 2026",
     x = "Hour of day",
     y = NULL,
     color = NULL
@@ -84,7 +88,7 @@ combined_wed_2026 %>%
   ) +
   scale_x_datetime(date_breaks = "1 hour", date_labels = "%H") +
   labs(
-    title = "BPM and Temperature on Wednesdays, 06:00-12:00, 2026",
+    title = "BPM and Temperature on Wednesdays 06:00-12:00 2026",
     x = "Hour of day",
     y = NULL,
     color = NULL

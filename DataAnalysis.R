@@ -76,7 +76,6 @@ hourly_stats_2025 <- month_summer_2025 %>%
     timestamp = ymd_hms(timestamp),
     hour = floor_date(timestamp, unit = "hour")
   ) %>%
-  filter(beats.per.minute >= 30, beats.per.minute <= 220) %>%#to keep min value from being improbable, like 1
   group_by(hour) %>%
   summarise(
     min_bpm = min(beats.per.minute, na.rm = TRUE),
@@ -94,7 +93,6 @@ hourly_stats_2026 <- month_summer_2026 %>%
     timestamp = ymd_hms(timestamp),
     hour = floor_date(timestamp, unit = "hour")
   ) %>%
-  filter(beats.per.minute >= 30, beats.per.minute <= 220) %>%#to keep min value from being improbable, like 1
   group_by(hour) %>%
   summarise(
     min_bpm = min(beats.per.minute, na.rm = TRUE),

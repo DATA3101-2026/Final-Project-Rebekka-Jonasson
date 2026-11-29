@@ -3,7 +3,7 @@
 ### How to run the code
 Clone the repository
 
-Open the DataAnalysis.R file.
+Open the BPMAnalysis.R file.
 Select everything, and hit run. Conversely, select every grouping of code separately in linear, 
   descending order and hit run for every code block consecutively
 You should see multiple graphs (or one graph at a time) appearing. These are graphs of my heart rate during the times I did archaeology.
@@ -23,11 +23,11 @@ Select everything, and hit run. Conversely, select every grouping of code separa
 A matrix of the correlation between the min bpm, median bpm, max bpm and median weather will appear. 
 A graph showing the correlation between the min bpm, median bpm, max bpm and median weather will appear.
 
-Note: Running the CombinedDataSetAnalysis.R file will not work until you run the entirety of both DataAnalysis.R and WeatherAnalysis.R files.
+Note: Running the CombinedDataSetAnalysis.R file will not work until you run the entirety of both BPMAnalysis.R and WeatherAnalysis.R files.
 ### Data Sources
 
 The first data source is my personal health data from the Google Health App, and the other is weather information at Torre Mordillo from Open Meteo.
-For more information, consult the DataAuditTemplate.md file. 
+For more information, consult the DataAudit.Rmd file. 
 
 ###Ethics statement
 The health data used in this project is my own. There are no ethical considerations as the data is my own.

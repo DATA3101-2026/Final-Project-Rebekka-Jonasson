@@ -33,7 +33,6 @@ max_temp <- max(temp_month, na.rm = TRUE)
 print(paste("Min:", min_temp, "| Median:", median_temp, "| Max:", max_temp))
 
 # ----- hourly stats of max min and median -----
-
 # months
 # summer 2025
 hourly_temp_2025 <- month_temp_2025 %>%
@@ -249,6 +248,7 @@ weekly_temp_2026 <- month_temp_2026 %>%
 
 print(weekly_temp_2026)
 
+# ----- Wednesdays ------
 # Min, median and max of wednesdays in summer 2025
 #Wednesdays in 2025
 wednesday_temp_2025 <- month_temp_2025 %>%
