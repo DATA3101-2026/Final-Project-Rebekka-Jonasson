@@ -1,7 +1,12 @@
-# Final-Project
+# Heart Rate and Weather While Doing Archaeology
+
+##Purpose
+This project is to analyse my heart rate data while doing archaeology in Southern Italy during July 2025 and June 2026, finding the minimum, median and maximum bpm for the whole month, each week during the workweek, and on every wednesday of each week during the work week.
+The project also analyses the temperature at the archaeological sites during the time periods, similarly find the minimum, median and maximum temperatures in the same month, weeks and wednesdays format of the heart rate data.
+It then determines the correlation of the heart rate and temperature on the wednesdays of each week. 
 
 ### How to run the code
-Clone the repository
+Clone the repository 
 
 Open the BPMAnalysis.R file.
 Select everything, and hit run. Conversely, select every grouping of code separately in linear, 
