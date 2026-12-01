@@ -1,16 +1,16 @@
-library(tidyverse)
-library(ggplot2)
-library(dplyr)
-library(readr)
-library(stringr)
-library(lubridate)
+library(tidyverse) # contains many packages
+library(ggplot2) # graphs
+library(dplyr) # dataframe manipulation
+library(readr) # imports csv files
+library(stringr) # string manipulation
+library(lubridate) # date and times
 
 # ---- filtering files ----
 
 # ----- finding total max, min and median -----
 # Min, median and max of weather in total July 2025
 
-month_temp_2025 <- read.csv("data/raw/July2025Weather.csv", skip = 3, check.names = FALSE) #skips rows that are not the temperature column
+month_temp_2025 <- read.csv("data/raw/July2025Weather.csv", skip = 3, check.names = FALSE) # skips rows that are not the temperature column
 
 temp_month <- month_temp_2025$"temperature_2m (°C)"
 
@@ -83,13 +83,15 @@ hourly_temp_2025 %>%
     labels = c("Max", "Median", "Min"),
     breaks = c("max_temp", "median_temp", "min_temp")
   ) +
+  scale_y_continuous(breaks = c(0, 15, 30, 45)) +
+  coord_cartesian(ylim = c(0, 45)) +
   labs(
-    title = "Min, Median and Max Temperature by Hour in Summer 2025",
+    title = "Min, Median and Max Temperature by Hour in July 2025",
     x = "Time",
     y = "Temperature (°C)",
     color = NULL
   )
-ggsave("images/2025WeatherMonth.png")
+ggsave("images/2025WeatherMonth.png", dpi = 300)
 
 # 2026 hourly stats month graph
 hourly_temp_2026 %>%
@@ -102,14 +104,16 @@ hourly_temp_2026 %>%
     labels = c("Max", "Median", "Min"),
     breaks = c("max_temp", "median_temp", "min_temp")
   ) +
+  scale_y_continuous(breaks = c(0, 15, 30, 45)) +
+  coord_cartesian(ylim = c(0, 45)) +
   labs(
-    title = "Min, Median and Max Temperature by Hour in Summer 2026",
+    title = "Min, Median and Max Temperature by Hour in June 2026",
     x = "Time",
     y = "Temperature (°C)",
     color = NULL
   )
 
-ggsave("images/2026WeatherMonth.png")
+ggsave("images/2026WeatherMonth.png", dpi = 300)
 
 
 #---- Weeks -----
@@ -145,14 +149,16 @@ weekday_morning_2025 %>%
     breaks = c("max_temp", "median_temp", "min_temp"),
     labels = c("Max", "Median", "Min")
   ) +
-  scale_x_date(date_breaks = "1 day", date_labels = "%a %m-%d") +
+  scale_y_continuous(breaks = c(0,20,30, 40)) +
+  coord_cartesian(ylim = c(20, 40)) +
+  scale_x_date(date_breaks = "1 day", date_labels = "%a %m-%d") + # Weekday, month, day
   labs(
-    title = "Min, Median and Max Temp (06:00-12:00) in 2025, per Work Week",
+    title = "Min, Median and Max Temp, in July 2025 (6:00-12:00), per Work Week",
     x = "Date",
     y = "Temperature (°C)",
     color = NULL
   )
-ggsave("images/2025WeatherWeeks.png")
+ggsave("images/2025WeatherWeeks.png", dpi = 300)
 
 
 
@@ -189,14 +195,16 @@ weekday_morning_2026 %>%
     breaks = c("max_temp", "median_temp", "min_temp"),
     labels = c("Max", "Median", "Min")
   ) +
-  scale_x_date(date_breaks = "1 day", date_labels = "%a %m-%d") +
+  scale_y_continuous(breaks = c(0,20,30, 40)) +
+  coord_cartesian(ylim = c(20, 40)) +
+  scale_x_date(date_breaks = "1 day", date_labels = "%a %m-%d") + # Weekday, month, day
   labs(
-    title = "Min, Median and Max Temp (06:00-12:00) in 2026, per Work Week",
+    title = "Min, Median and Max Temp, June 2026 (6:00-12:00), per Work Week",
     x = "Date",
     y = "Temperature (°C)",
     color = NULL
   ) 
-ggsave("images/2026WeatherWeeks.png")
+ggsave("images/2026WeatherWeeks.png", dpi = 300)
 
 
 # Min, median and max of temperature in total summer 2025 during work week
@@ -256,7 +264,7 @@ wednesday_temp_2025 <- month_temp_2025 %>%
   mutate(timestamp = ymd_hm(time)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
          lubridate::hour(timestamp) %in% 6:12) %>%
-  mutate(week = floor_date(timestamp, "week", week_start = 1),
+  mutate(week = floor_date(timestamp, "week", week_start = 3), # Show Wednesdays
          hr = floor_date(timestamp, "hour")) %>%
   group_by(week, hr) %>%
   summarise(
@@ -280,14 +288,16 @@ wednesday_temp_2025 %>%
     breaks = c("max_temp", "median_temp", "min_temp"),
     labels = c("Max", "Median", "Min")
   ) +
-  scale_x_datetime(date_breaks = "1 hour", date_labels = "%H:%M") +
+  scale_y_continuous(breaks = c(20, 30, 40)) +
+  coord_cartesian(ylim = c(20, 40)) +
+  scale_x_datetime(date_breaks = "1 hour", date_labels = "%H:%M") + # Hour:Minutes
   labs(
-    title = "Min, Median and Max Temperature by Hour in 2025, on Wednesdays",
+    title = "Min, Median and Max Temperature by Hour in 2025 (6:00-12:00), on Wednesdays",
     x = "Time",
     y = "Temperature",
     color = NULL
   )
-ggsave("images/2025WeatherWednesdays.png")
+ggsave("images/2025WeatherWednesdays.png", dpi = 300)
 
 #Wednesdays in 2026
 wednesday_temp_2026 <- month_temp_2026 %>%
@@ -295,7 +305,7 @@ wednesday_temp_2026 <- month_temp_2026 %>%
   mutate(timestamp = ymd_hm(time)) %>%
   filter(wday(timestamp, week_start = 1) == 3,
          lubridate::hour(timestamp) %in% 6:12) %>%
-  mutate(week = floor_date(timestamp, "week", week_start = 1),
+  mutate(week = floor_date(timestamp, "week", week_start = 3), # Show Wednesdays
          hr = floor_date(timestamp, "hour")) %>%
   group_by(week, hr) %>%
   summarise(
@@ -319,11 +329,13 @@ wednesday_temp_2026 %>%
     breaks = c("max_temp", "median_temp", "min_temp"),
     labels = c("Max", "Median", "Min")
   ) +
-  scale_x_datetime(date_breaks = "1 hour", date_labels = "%H:%M") +
+  scale_y_continuous(breaks = c(20, 30, 40)) +
+  coord_cartesian(ylim = c(20, 40)) +
+  scale_x_datetime(date_breaks = "1 hour", date_labels = "%H:%M") + # Hour:Minutes
   labs(
-    title = "Min, Median and Max Temperature by Hour in 2026, on Wednesdays",
+    title = "Min, Median and Max Temperature by Hour in 2026 (6:00-12:00), on Wednesdays",
     x = "Time",
     y = "Temperature",
     color = NULL
   )
-ggsave("images/2026WeatherWednesdays.png")
+ggsave("images/2026WeatherWednesdays.png", dpi = 300)
